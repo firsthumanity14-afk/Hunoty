@@ -25,7 +25,7 @@ jobs:
       - name: Unpack verified desktop package
         run: |
           $payload = @'
-           '@
+          
           $zip = Join-Path $env:RUNNER_TEMP "techdecode-desktop.zip"
           [IO.File]::WriteAllBytes($zip, [Convert]::FromBase64String($payload))
           if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() -ne "46797ae3928a7fb6e365f158f264208b41917e8f4e955b9ae025e452233f10a0") { throw "Bundled desktop checksum mismatch." }
